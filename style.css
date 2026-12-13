@@ -197,3 +197,11 @@ a:active {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+.book-card { cursor: pointer; }
+.book-card:active { transform: scale(0.97); }
+
+.book-card.sold {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.book-card.sold .book-price::after { content: " · sold"; }
