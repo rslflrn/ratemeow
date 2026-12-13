@@ -42,5 +42,30 @@
 
     <a href="index.html" class="button home-button">home</a>
   </main>
+  <script>
+  const SELLER = "rslfrn"; //
+  const tg = window.Telegram?.WebApp;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#DCD6F7');
+    tg.setBackgroundColor('#CDE6F5');
+  }
+
+  document.querySelectorAll('.book-card:not(.sold)').forEach(card => {
+    card.addEventListener('click', () => {
+      const { code, title } = card.dataset;
+      const msg = `hi! i'm interested in ${title} [${code}]`;
+      const url = `https://t.me/${SELLER}?text=${encodeURIComponent(msg)}`;
+
+      if (tg) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  });
+</script>
 </body>
 </html>
